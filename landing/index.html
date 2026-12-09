@@ -13,15 +13,21 @@
     html, body { height: 100%; }
 
     body {
-      display: grid;
-      place-items: center;
       min-height: 100%;
-      padding: 24px 16px;
       background-image: repeating-conic-gradient(#f7d878 0% 25%, #efc04a 0% 50%);
       background-size: 12.5vw 12.5vw;
       background-position: center;
       font-family: "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", "PingFang SC",
         "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      overflow: auto;
     }
 
     .panel {
@@ -174,23 +180,25 @@
   </style>
 </head>
 <body>
-  <div class="panel">
-    <picture>
-      <source srcset="logo-animated.svg?v=20260923-143357" type="image/svg+xml" media="(prefers-reduced-motion: no-preference)">
-      <img class="logo" src="logo.png?v=20260922-172755-616" width="64" height="64" alt="Dennki Brewing pixel beer mug logo">
-    </picture>
-    <p class="title">Dennki Brewing</p>
-    <p class="sub-ja">電気ブルーイング（仮）</p>
-    <p class="sub-en">&lt; A Code Brewing Company /&gt;</p>
-    <ul class="projects" aria-label="Projects">
-      <li class="rule" aria-hidden="true">on tap</li>
-      <li><a href="/literary-cats/"><span class="idx" aria-hidden="true">01</span><span class="name">Literary Cats</span><span class="status" aria-hidden="true">→</span></a></li>
-      <li><a href="/the-quick-brown-fox-jumps-over-the-lazy-dog"><span class="idx" aria-hidden="true">02</span><span class="name">The Quick Brown Fox</span><span class="status" aria-hidden="true">→</span></a></li>
-      <li class="rule" aria-hidden="true">brewing</li>
-      <li><span class="soon"><span class="idx" aria-hidden="true">03</span><span class="name">Milkbox</span><span class="status" aria-label="brewing">···</span></span></li>
-      <li><span class="soon"><span class="idx" aria-hidden="true">04</span><span class="name">Techo</span><span class="status" aria-label="brewing">···</span></span></li>
-      <li><span class="soon"><span class="idx" aria-hidden="true">05</span><span class="name">Diskman</span><span class="status" aria-label="brewing">···</span></span></li>
-    </ul>
-  </div>
+  <main class="stage">
+    <div class="panel">
+      <picture>
+        <source srcset="logo-animated.svg?v=20260923-143357" type="image/svg+xml" media="(prefers-reduced-motion: no-preference)">
+        <img class="logo" src="logo.png?v=20260922-172755-616" width="64" height="64" alt="Dennki Brewing pixel beer mug logo">
+      </picture>
+      <p class="title">Dennki Brewing</p>
+      <p class="sub-ja">電気ブルーイング（仮）</p>
+      <p class="sub-en">&lt; A Code Brewing Company /&gt;</p>
+      <ul class="projects" aria-label="Projects">
+        <li class="rule" aria-hidden="true">on tap</li>
+        <li><a href="/literary-cats/"><span class="idx" aria-hidden="true">01</span><span class="name">Literary Cats</span><span class="status" aria-hidden="true">→</span></a></li>
+        <li><a href="/the-quick-brown-fox-jumps-over-the-lazy-dog"><span class="idx" aria-hidden="true">02</span><span class="name">The Quick Brown Fox</span><span class="status" aria-hidden="true">→</span></a></li>
+        <li class="rule" aria-hidden="true">brewing</li>
+        <li><span class="soon"><span class="idx" aria-hidden="true">03</span><span class="name">Milkbox</span><span class="status" aria-label="brewing">···</span></span></li>
+        <li><span class="soon"><span class="idx" aria-hidden="true">04</span><span class="name">Techo</span><span class="status" aria-label="brewing">···</span></span></li>
+        <li><span class="soon"><span class="idx" aria-hidden="true">05</span><span class="name">Diskman</span><span class="status" aria-label="brewing">···</span></span></li>
+      </ul>
+    </div>
+  </main>
 </body>
 </html>
