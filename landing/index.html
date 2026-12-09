@@ -34,7 +34,7 @@
       width: min(352px, calc(100vw - 32px));
       background: #fcfaf4;
       box-shadow: 0 1px 0 rgba(105, 76, 28, 0.08), 0 8px 24px rgba(105, 76, 28, 0.08);
-      padding: 40px 40px 32px;
+      padding: 40px 28px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -63,7 +63,8 @@
     }
 
     .sub-en {
-      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas,
+        "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", monospace;
       font-size: 0.65rem;
       color: #a69d91;
       letter-spacing: 0.12em;
@@ -84,7 +85,8 @@
       align-items: center;
       gap: 10px;
       margin: 10px 0 6px;
-      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas,
+        "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", monospace;
       font-size: 0.6rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -105,17 +107,22 @@
     .projects a,
     .projects .soon {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 6px 8px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px;
       font-size: 0.78rem;
+      line-height: 1.5;
       letter-spacing: 0.04em;
       text-align: left;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .projects .idx {
-      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas,
+        "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", monospace;
       font-size: 0.68rem;
+      line-height: 1;
+      transform: translateY(-0.12em);
       font-variant-numeric: tabular-nums;
       color: #b8afa2;
       flex-shrink: 0;
@@ -123,11 +130,45 @@
 
     .projects .name {
       flex: 1;
+      min-width: 0;
       padding-right: 16px;
     }
 
+    .projects .soon .name {
+      flex: 0 0 auto;
+      padding-right: 4px;
+    }
+
+    .projects .right {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      align-items: center;
+      justify-items: end;
+    }
+
+    .projects .right .status,
+    .projects .right .note {
+      grid-area: 1 / 1;
+      transition: opacity 150ms ease;
+    }
+
+    .projects .right .note {
+      max-width: 100%;
+      font-size: 0.64rem;
+      letter-spacing: 0.015em;
+      color: #8c8275;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+    }
+
     .projects .status {
-      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas,
+        "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", monospace;
+      line-height: 1;
       flex-shrink: 0;
     }
 
@@ -155,8 +196,17 @@
     }
 
     .projects .soon {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
       color: #9e9589;
       cursor: default;
+      transition: background-color 160ms ease;
+    }
+
+    .projects .soon:focus-visible {
+      outline: none;
     }
 
     .projects .soon .idx {
@@ -170,12 +220,53 @@
       color: #c7beb0;
     }
 
+    .projects .soon.is-open,
+    .projects .soon:focus-visible {
+      background: #f5f0e4;
+      color: #6d645a;
+    }
+
+    .projects .soon.is-open .status,
+    .projects .soon:focus-visible .status {
+      opacity: 0;
+    }
+
+    .projects .soon.is-open .note,
+    .projects .soon:focus-visible .note {
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .projects .soon:hover {
+        background: #f5f0e4;
+        color: #6d645a;
+      }
+
+      .projects .soon:hover .status {
+        opacity: 0;
+      }
+
+      .projects .soon:hover .note {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .projects .soon,
+      .projects .right .status,
+      .projects .right .note {
+        transition: none;
+      }
+    }
+
     @media (max-width: 480px) {
       body { background-size: 25vw 25vw; }
       .panel {
-        padding: 32px 28px 26px;
+        padding: 32px 20px 26px;
       }
       .projects .name { padding-right: 12px; }
+      .projects .soon .name { padding-right: 2px; }
+      .projects .right .note { font-size: 0.62rem; }
     }
   </style>
 </head>
@@ -194,11 +285,46 @@
         <li><a href="/literary-cats/"><span class="idx" aria-hidden="true">01</span><span class="name">Literary Cats</span><span class="status" aria-hidden="true">→</span></a></li>
         <li><a href="/the-quick-brown-fox-jumps-over-the-lazy-dog"><span class="idx" aria-hidden="true">02</span><span class="name">The Quick Brown Fox</span><span class="status" aria-hidden="true">→</span></a></li>
         <li class="rule" aria-hidden="true">brewing</li>
-        <li><span class="soon"><span class="idx" aria-hidden="true">03</span><span class="name">Milkbox</span><span class="status" aria-label="brewing">···</span></span></li>
-        <li><span class="soon"><span class="idx" aria-hidden="true">04</span><span class="name">Techo</span><span class="status" aria-label="brewing">···</span></span></li>
-        <li><span class="soon"><span class="idx" aria-hidden="true">05</span><span class="name">Diskman</span><span class="status" aria-label="brewing">···</span></span></li>
+        <li><button type="button" class="soon" aria-expanded="false"><span class="idx" aria-hidden="true">03</span><span class="name">Milkbox</span><span class="right"><span class="status" aria-label="brewing">···</span><span class="note">A loop reminder</span></span></button></li>
+        <li><button type="button" class="soon" aria-expanded="false"><span class="idx" aria-hidden="true">04</span><span class="name">Techo</span><span class="right"><span class="status" aria-label="brewing">···</span><span class="note">A terminal journal</span></span></button></li>
+        <li><button type="button" class="soon" aria-expanded="false"><span class="idx" aria-hidden="true">05</span><span class="name">Diskman</span><span class="right"><span class="status" aria-label="brewing">···</span><span class="note">A retro disk-telling game</span></span></button></li>
+        <li><button type="button" class="soon" aria-expanded="false"><span class="idx" aria-hidden="true">06</span><span class="name">Dash Revival</span><span class="right"><span class="status" aria-label="brewing">···</span><span class="note">A ロックマンDASH revival project</span></span></button></li>
       </ul>
     </div>
   </main>
+  <script>
+    const soonButtons = document.querySelectorAll('.projects .soon');
+    const canHover = window.matchMedia('(hover: hover)');
+
+    function closeAll(except) {
+      soonButtons.forEach((btn) => {
+        if (btn !== except) {
+          btn.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    soonButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !btn.classList.contains('is-open');
+        closeAll(btn);
+        btn.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        if (!open) btn.blur();
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        if (canHover.matches && btn.classList.contains('is-open')) {
+          btn.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.blur();
+        }
+      });
+    });
+
+    document.addEventListener('click', () => closeAll());
+  </script>
 </body>
 </html>
